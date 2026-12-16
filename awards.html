@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <meta name="description" content="H&CR AWARDS 2026: премия русскоязычного Geometry Dash. Предлагай номинантов и голосуй за лучших игроков, уровни, ютуберов и каналы года.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H&CR | AWARDS 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Montserrat', sans-serif !important; }
+        html, body { background-color: #000 !important; margin: 0; padding: 0; }
+        .dropdown-menu { display: none; transition: all 0.3s ease; }
+        .dropdown-menu.show { display: block; }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: scale(1.02); }
+        .hltv-border { border: 1px solid #000; box-sizing: border-box; }
+        .banner-container img { position: static !important; margin: 0 auto !important; display: block !important; }
+        .banner-container, .banner-container a, .banner-container img { position: static !important; display: block !important; margin: 0 auto !important; }
+        .banner-container { display: flex; justify-content: center; width: 100%; }
+        .grow-text { transition: transform 0.2s ease-in-out; display: inline-block; }
+        .grow-text:hover { transform: scale(1.08); }
+        @keyframes listContentFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bannerFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        #news-list, #streams-list, #leaderboard-list { opacity: 0; }
+        .animate-list-fade { animation: listContentFadeIn 0.5s ease-out forwards; }
+        .animate-banner-left { opacity: 0; animation: bannerFadeIn 0.6s ease-in-out forwards; animation-delay: 150ms; }
+        .animate-banner-right { opacity: 0; animation: bannerFadeIn 0.6s ease-in-out forwards; animation-delay: 300ms; }
+        
+        /* Анимация для контента */
+        .content-fade { animation: listContentFadeIn 0.4s ease-out forwards; }
+        .aw-hero{background:radial-gradient(120% 140% at 100% 0%,#ea580c 0%,#7c2d12 38%,#111 78%)}
+        .aw-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin-left:0}
+        .aw-steps li{border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:10px 12px;background:rgba(0,0,0,.25)}
+        .aw-steps li b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+        .aw-steps li span{font-size:12px;color:#d1d5db}
+        .aw-steps li.now{border-color:#fdba74;background:rgba(234,88,12,.35)}
+        .aw-steps li.done{opacity:.55}
+        .aw-nom{border:1px solid #e5e7eb;background:#fff}
+        .aw-nom h2{font-weight:900;text-transform:uppercase;font-size:20px;line-height:1.1}
+        .aw-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #e5e7eb;padding:10px;background:#fff;transition:border-color .15s,background .15s}
+        .aw-opt:hover{border-color:#fb923c}
+        .aw-opt[aria-pressed=true]{border-color:#ea580c;background:#fff7ed}
+        .aw-opt img,.aw-opt .ph{width:56px;height:56px;object-fit:cover;flex:none;background:#f3f4f6}
+        .aw-bar{height:8px;background:#f3f4f6;margin-top:6px}.aw-bar i{display:block;height:100%;background:#ea580c}
+        .aw-input{border:1px solid #d1d5db;padding:10px 12px;min-height:44px;width:100%}
+        .aw-btn{background:#ea580c;color:#fff;font-weight:700;text-transform:uppercase;font-size:13px;padding:0 18px;min-height:44px;white-space:nowrap}
+        .aw-btn:disabled{opacity:.5}
+        .aw-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #fed7aa;background:#fff7ed;color:#9a3412;font-size:13px;font-weight:700;padding:4px 4px 4px 10px}
+        .aw-chip button{width:28px;height:28px;color:#9a3412}
+        @media(max-width:640px){.aw-steps{grid-template-columns:1fr}}
+        .scroll-offset {
+    scroll-margin-top: 100px; /* 100px — это высота твоего навбара + небольшой запас */
+}
+    </style>
+</head>
+<body class="bg-black min-h-screen">
+
+    <!-- Верхняя навигация -->
+    <div id="top-nav" class="w-full bg-white border-b border-gray-200 sticky top-0 z-50 h-20">
+        <div class="h-full flex items-stretch justify-center max-w-[1350px] mx-auto w-full px-2 sm:px-4">
+            <div id="mini-logo-container" class="w-0 overflow-hidden opacity-0 transition-all duration-500 ease-in-out flex-none">
+                <a href="/" class="h-full flex items-center justify-center px-2 sm:px-4" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                    <img src="images/logo.png" alt="Logo" class="h-12 sm:h-16 w-auto block">
+                </a>
+            </div>
+            <nav class="flex h-full font-bold uppercase text-xs sm:text-sm text-gray-800 items-stretch overflow-x-auto whitespace-nowrap">
+                <a href="top" class="nav-item px-4 sm:px-8 flex items-center border-l border-r border-gray-200 transition-colors hover:text-orange-500 hover:bg-orange-100">LEVELS</a>
+                <a href="leaderboard" class="nav-item px-4 sm:px-8 flex items-center border-r border-gray-200 transition-colors hover:text-orange-500 hover:bg-orange-100">PLAYERS</a>
+                <!-- Кнопка теперь открывает последнюю новость -->
+                <button onclick="renderNews(0)" class="nav-item px-4 sm:px-8 flex items-center border-r border-gray-200 transition-colors hover:text-orange-500 hover:bg-orange-100 cursor-pointer">NEWS</button>
+                <a href="streams" class="nav-item px-4 sm:px-8 flex items-center border-r border-gray-200 transition-colors hover:text-orange-500 hover:bg-orange-100">STREAMS</a>
+                <a href="awards" class="nav-item px-4 sm:px-8 flex items-center border-r border-gray-200 transition-colors text-orange-600 bg-orange-50 hover:bg-orange-100">AWARDS</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ГЛАВНАЯ ОБЕРТКА -->
+    <div class="flex justify-center w-full gap-x-4 xl:gap-x-20">
+        <div class="hidden xl:block w-[200px] flex-shrink-0 animate-banner-left">
+            <div class="mt-6 flex flex-col items-center w-full">
+                <a href="https://www.youtube.com/@hertzogen" class="block w-full">
+                    <img src="images/left-banner.png" alt="Left Banner" class="max-w-full h-auto block mx-auto">
+                </a>
+            </div>
+        </div>
+
+        <div class="w-full max-w-[1350px] bg-gray-100">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-start justify-center gap-4 pt-4 lg:pt-0 px-2 sm:px-4">
+                
+                <aside class="w-full lg:w-52 flex-shrink-0 space-y-4 order-2 lg:order-1">
+                    <div class="bg-white border border-gray-200 shadow-sm overflow-hidden mb-2 lg:mb-6">
+                        <a href='leaderboard'><h3 class="font-bold text-gray-800 uppercase p-4 border-b border-orange-200 flex justify-between">ТОП ИГРОКОВ</h3></a>
+                        <div id="leaderboard-list" class="flex flex-col"></div>
+                    </div>
+                    <div class="bg-white border border-gray-200 shadow-sm overflow-hidden mb-2 lg:mb-6">
+    <a href='top'>
+        <h3 class="font-bold text-gray-800 uppercase p-4 border-b border-orange-200 flex justify-between">ТОП УРОВНЕЙ</h3>
+    </a>
+    <div id="top-levels-list" class="flex flex-col"></div>
+</div>
+                </aside>
+
+                <main class="w-full lg:flex-1 min-w-0 lg:min-w-[650px] max-w-4xl bg-white min-h-screen border-l border-r border-gray-200 shadow-xl order-1 lg:order-2">
+                    <div class="py-4 px-4 sm:py-6 sm:px-6 border-b border-gray-200 flex flex-col sm:flex-row gap-4 items-center justify-between text-center sm:text-left">
+                        <a href="/" id="main-logo" class="block">
+                            <img src="images/logo2.png" alt="Logo" class="h-12 sm:h-16 w-auto">
+                        </a>
+                        <div class="flex gap-8 uppercase font-medium text-sm text-gray-700">
+                            <a href="https://demonlist.org/" class="hover:text-orange-500 transition-colors"><b>demonlist.org</b></a>
+                        </div>
+                    </div>
+                    <!-- Здесь будет отображаться контент -->
+                    <div id="main-content" class="min-h-[400px]">
+                        <section class="aw-hero px-5 sm:px-8 py-8 sm:py-10 text-white">
+                            <p class="text-xs font-bold uppercase tracking-widest text-orange-300">Премия по итогам года</p>
+                            <h1 id="aw-title" class="text-3xl sm:text-5xl font-black uppercase leading-none mt-2">H&amp;CR AWARDS 2026</h1>
+                            <p id="aw-sub" class="mt-3 text-base sm:text-lg text-gray-200 max-w-2xl">Премия русскоязычного Geometry Dash. Номинантов выбирают зрители, победителей тоже.</p>
+                            <ol id="aw-steps" class="aw-steps mt-6"></ol>
+                        </section>
+                        <div class="px-4 sm:px-8 py-5 border-b border-gray-200 bg-white" id="aw-auth"><p class="text-gray-400 font-bold uppercase text-sm">Загрузка…</p></div>
+                        <div id="aw-msg" class="hidden mx-4 sm:mx-8 mt-4 p-3 text-sm font-bold rounded border"></div>
+                        <div id="aw-list" class="p-4 sm:p-8 grid gap-5"></div>
+                    </div>
+                </main>
+
+                <aside class="w-full lg:w-52 flex-shrink-0 space-y-4 order-3">
+                    <div class="bg-white border border-gray-200 shadow-sm">
+                        <a href='streams'><h3 class="font-bold text-gray-800 uppercase p-4 border-b border-orange-200">СТРИМЫ И ПРОГРЕССЫ</h3></a>
+                        <div id="streams-list" class="flex flex-col"></div>
+                    </div>
+                    <div class="bg-white border border-gray-200 shadow-sm">
+                        <h3 class="font-bold text-gray-800 uppercase p-4 border-b border-orange-200">НОВОСТИ</h3>
+                        <div id="news-list" class="flex flex-col"></div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+        
+        <div class="hidden xl:block w-[200px] flex-shrink-0 animate-banner-right">
+            <div class="mt-6 banner-container"> 
+                <a href="https://www.youtube.com/@hertzogen" class="block" target="_blank">
+                    <img src="images/right-banner.png" alt="Right Banner" class="max-w-full h-auto mx-auto" onerror="this.style.display='none'">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer" class="bg-[#1a1a1a] text-white py-12 border-t-2 border-bold opacity-0 transition-opacity duration-500 mt-0">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <a href='index'><img src="images/logo3.png" alt="Logo" class="h-12 sm:h-16 w-auto opacity-60 hover:opacity-100 transition-opacity"></a>
+                <a href='https://www.youtube.com/@hertzogen'><img src="images/logo4.png" alt="Logo" class="h-16 w-auto opacity-60 hover:opacity-100 transition-opacity"></a>
+                <a href='https://demonlist.org/'><img src="images/logo5.png" alt="Logo" class="h-16 w-auto opacity-60 hover:opacity-100 transition-opacity"></a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://t.me/hertzogen2007" class="text-gray-400 hover:text-orange-500 transition-colors text-base sm:text-lg font-bold uppercase">Telegram</a>
+                <a href="https://www.youtube.com/@hertzogen" class="text-gray-400 hover:text-orange-500 transition-colors text-base sm:text-lg font-bold uppercase">YouTube</a>
+                <a href="https://demonlist.org/" class="text-gray-400 hover:text-orange-500 transition-colors text-base sm:text-lg font-bold uppercase">demonlist</a>
+            </div>
+            <div class="text-center md:text-right">
+                <a href="privacy-policy" class="text-gray-500 hover:text-white transition-colors text-sm underline">Privacy Policy</a>
+            </div>
+        </div>
+        <p class="py-3 px-6 sm:px-12 text-gray-500 text-sm text-center md:text-left">© 2026 H&CR hertzogen</p>
+    </footer>
+<script src="js/sidebar.js"></script>
+    <script>
+    const URLS = { 
+    players: './Players.csv', 
+    levels: './Levels.csv', 
+    rankings: './Rankings.csv', 
+    streams: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTCNytbZ_R5TV-BfA1M2m0HiEe_C5FwfMlOCWWIu7gK9iOB48uKOnohrv6xTMqVmmjtB3d5XrISE4p9/pub?gid=1466784286&single=true&output=csv', 
+    news: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTCNytbZ_R5TV-BfA1M2m0HiEe_C5FwfMlOCWWIu7gK9iOB48uKOnohrv6xTMqVmmjtB3d5XrISE4p9/pub?gid=30512158&single=true&output=csv' 
+};
+    const DB = { players: {}, levels: {}, rankings: {}, streams: [], news: [], playersArr: [] };
+
+    // 1. НАСТОЯЩИЙ CSV-ПАРСЕР (не ломается от переносов строк внутри ячеек)
+function parseCSV(text) {
+    const rows = [];
+    let currentRow = [];
+    let currentCell = '';
+    let insideQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const nextChar = text[i + 1];
+
+        if (char === '"') {
+            if (insideQuotes && nextChar === '"') {
+                currentCell += '"'; // Экранированная кавычка
+                i++; 
+            } else {
+                insideQuotes = !insideQuotes;
+            }
+        } else if (char === ',' && !insideQuotes) {
+            currentRow.push(currentCell);
+            currentCell = '';
+        } else if ((char === '\n' || char === '\r') && !insideQuotes) {
+            if (char === '\r' && nextChar === '\n') i++; // Пропускаем \n после \r
+            currentRow.push(currentCell);
+            rows.push(currentRow);
+            currentRow = [];
+            currentCell = '';
+        } else {
+            currentCell += char;
+        }
+    }
+    if (currentCell !== '' || currentRow.length > 0) {
+        currentRow.push(currentCell);
+        rows.push(currentRow);
+    }
+    
+    // Удаляем пустую строку в конце, если есть
+    if (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') {
+        rows.pop();
+    }
+
+    if (rows.length < 2) return [];
+    
+    const headers = rows[0].map(h => h.trim().toLowerCase());
+    return rows.slice(1).map(row => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+            obj[h] = row[idx] ? row[idx].trim() : '';
+        });
+        return obj;
+    });
+}
+
+// 2. ЧИСТАЯ И ПРОСТАЯ СБОРКА СТРИМОВ
+function getParsedStreams() {
+    return DB.streams.map(stream => {
+        const pId = stream.player_id; 
+        const lId = stream.level_id;
+        
+        if (!pId || !lId) return null; // Пропускаем пустые строки
+
+        const player = DB.players[String(pId).trim()] || { nickname: 'Unknown', country: 'WORLD' };
+        const level = DB.levels[String(lId).trim()] || { name: 'Unknown Level' };
+        
+        // Жестко вычищаем из ссылки любые случайные абзацы или пробелы, которые пришли из Google Таблиц
+        const link = stream.link ? stream.link.replace(/[\r\n\s]+/g, '') : '#';
+
+        return { 
+            status: stream.is_live || 'LIVE', 
+            progress: stream.progress || '0', 
+            link: link, 
+            player, 
+            level, 
+            rank: DB.rankings[String(lId).trim()] || 9999 
+        };
+    }).filter(s => s !== null);
+}
+
+    async function initApp() {
+        try {
+            const responses = await Promise.all(Object.values(URLS).map(url => fetch(url)));
+            const texts = await Promise.all(responses.map(res => res.text()));
+            const pArr = parseCSV(texts[0]); const lArr = parseCSV(texts[1]); const rArr = parseCSV(texts[2]); DB.streams = parseCSV(texts[3]); DB.news = parseCSV(texts[4]);
+            pArr.forEach(p => DB.players[String(p.player_id).trim()] = p); DB.playersArr = pArr;
+            lArr.forEach(l => DB.levels[String(l.level_id).trim()] = l);
+            rArr.forEach(r => { const lId = String(r.level_id).trim(); const pos = parseInt(r.position) || 9999; if (!DB.rankings[lId] || pos < DB.rankings[lId]) DB.rankings[lId] = pos; });
+            renderSidebars(); renderMainContent();
+            renderTopLevels(lArr);
+        } catch (err) { console.error("Ошибка:", err); }
+    }
+
+    function renderMainContent() {}
+
+    function checkUrlParams() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const newsIndex = urlParams.get('news'); 
+        if (newsIndex !== null) setTimeout(() => scrollToNews(parseInt(newsIndex)), 500);
+        else if (window.location.hash.startsWith('#news-')) setTimeout(() => scrollToNews(parseInt(window.location.hash.replace('#news-', ''))), 500);
+    }
+
+    window.scrollToNews = function(id) {
+        const element = document.getElementById(`news-${id}`);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            element.classList.add('bg-orange-50');
+            setTimeout(() => element.classList.remove('bg-orange-50'), 1000);
+        }
+    };
+
+    function renderSidebars() {
+        const leadList = DB.playersArr.filter(p => p.is_banned !== 'TRUE' && p.is_banned !== 'true').sort((a,b) => (parseInt(b.points)||0) - (parseInt(a.points)||0)).slice(0, 5);
+        const lContainer = document.getElementById('leaderboard-list');
+        if (lContainer) lContainer.innerHTML = leadList.map((p, i) => `<a href="player?id=${p.player_id}" class="block stream-card mb-1.5 border border-gray-200 p-2.5 hover:border-gray-500 hover:bg-gray-50 transition-all"><div class="flex items-center gap-2"><span class="text-sm font-bold text-gray-500 w-5">#${i+1}</span><img src="images/flags/${(p.country||'WORLD').toLowerCase()}.gif" class="w-5 h-3 hltv-border" onerror="this.src='images/flags/WORLD.gif'"><span class="text-sm font-bold text-gray-900">${p.nickname}</span></div></a>`).join('') + `<a href="leaderboard" class="block w-full text-center border border-gray-200 py-2 text-xs font-bold text-orange-600 hover:bg-orange-600 hover:text-white transition-all uppercase">Полный Список</a>`, lContainer.classList.add('animate-list-fade');
+
+        const streamsContainer = document.getElementById('streams-list');
+        if (streamsContainer) {
+            const streams = getParsedStreams().sort((a, b) => a.rank - b.rank).slice(0, 5);
+            streamsContainer.innerHTML = streams.map(s => { const isLive = String(s.status).trim().toUpperCase() === 'LIVE'; return `<div class="stream-card mb-3 border border-gray-200 bg-white"><div class="px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleDropdown(this)"><div class="flex items-center mb-1.5"><span class="flex items-center text-[10px] font-bold uppercase ${isLive ? 'text-red-500' : 'text-gray-400'}"><span class="w-2 h-2 rounded-full mr-1.5 inline-block ${isLive ? 'bg-red-500 animate-pulse' : 'bg-gray-400'}"></span>${isLive ? 'LIVE' : 'OFFLINE'}</span></div><div class="flex justify-between items-center mb-1"><div class="flex items-center gap-2"><img src="images/flags/${(s.player.country||'WORLD').toLowerCase()}.gif" class="w-6 h-4 border hltv-border object-cover" onerror="this.src='images/flags/WORLD.gif'"><span class="text-sm font-bold text-gray-900 truncate max-w-[140px]">${s.player.nickname}</span></div><span class="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded">#${s.rank === 9999 ? '—' : s.rank}</span></div><div class="text-xs text-gray-600 font-medium truncate">${s.level.name} — <span class="font-bold text-gray-900">${s.progress}%</span></div></div><div class="dropdown-menu px-4 pb-3" style="display: none;"><a href="${s.link}" target="_blank" class="block w-full bg-orange-600 text-white font-bold py-2 rounded text-[12px] uppercase text-center hover:bg-orange-700">СЛЕДИТЬ</a></div></div>`; }).join(''), streamsContainer.classList.add('animate-list-fade');
+        }
+
+        const newsContainer = document.getElementById('news-list');
+        if (newsContainer) newsContainer.innerHTML = DB.news.slice(-5).reverse().map((n, i) => `<div onclick="scrollToNews(${DB.news.length - 1 - i})" class="cursor-pointer block mb-3 border border-gray-200 p-4 hover:border-orange-500 hover:bg-orange-50 transition-all"><div class="text-[10px] font-bold text-orange-600 uppercase tracking-wider mb-1">${n['хедлайнер'] || n['date'] || ''}</div><div class="text-sm font-bold text-gray-900 leading-tight">${n['заголовок'] || n['title'] || ''}</div></div>`).join(''), newsContainer.classList.add('animate-list-fade');
+        if(document.getElementById('footer')) document.getElementById('footer').style.opacity = '1';
+    }
+
+    function toggleDropdown(el) { const menu = el.closest('.stream-card').querySelector('.dropdown-menu'); menu.style.display = menu.style.display === 'block' ? 'none' : 'block'; }
+    document.getElementById('scroll-to-top-btn')?.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    window.addEventListener('scroll', () => { const miniLogo = document.getElementById('mini-logo-container'); if (miniLogo) { if (window.scrollY > 100) { miniLogo.classList.remove('w-0', 'opacity-0'); miniLogo.classList.add('w-16', 'sm:w-24', 'opacity-100'); } else { miniLogo.classList.add('w-0', 'opacity-0'); miniLogo.classList.remove('w-16', 'sm:w-24', 'opacity-100'); } } });
+
+    initApp();
+</script>
+<script src="js/awards.js"></script>
+</body>
+</html>
